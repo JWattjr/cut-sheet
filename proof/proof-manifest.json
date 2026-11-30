@@ -1,0 +1,50 @@
+{
+  "project": "Cut Sheet",
+  "captured_on": "2026-11-30",
+  "source_revision": "LOCAL_COMMIT_PENDING",
+  "contract": {
+    "address": null,
+    "network": "testnetClarke",
+    "runner": "py-genlayer:kzybg95x1gn21dw72m7hyg0maaap04n4nx55j9yt6fkdqxtz6bz0",
+    "deployment_status": "not_deployed",
+    "explorer_contract_evidence": null,
+    "explorer_verification": "not_applicable_no_contract"
+  },
+  "local_checks": {
+    "frontend_tests": { "status": "passed", "count": 6, "command": "npm run test" },
+    "production_build": { "status": "passed", "command": "npm run build" },
+    "direct_contract_tests": { "status": "passed", "count": 8, "command": ".venv/Scripts/python.exe -m pytest tests/direct -q" },
+    "genvm_lint": { "status": "passed", "command": "python scripts/run_genvm_lint.py check contracts/cut_sheet.py --json" },
+    "contract_schema": { "status": "passed", "command": "python scripts/run_genvm_lint.py schema contracts/cut_sheet.py --json" },
+    "browser_desktop": { "status": "passed", "viewport": "1440x900", "notes": "Source, disputed Spanish, exact correction, and French control visible together; all demo states explicitly say not on chain." },
+    "browser_mobile": { "status": "passed", "viewport": "390x844", "notes": "Passages stack in reading order with readable text and no visible horizontal clipping." }
+  },
+  "live_consensus": {
+    "status": "not_run",
+    "disputed_span_reversal": "not_run_no_genlayer_rpc",
+    "faithful_paraphrase": "not_run_no_genlayer_rpc",
+    "reason": "The official network guide lists Clarke's GenLayer RPC as not published. No Bradbury Phase 3 GenLayer RPC endpoint was verified for this run. Direct Mode uses mocked judgments and is not consensus evidence.",
+    "consensus_receipts": []
+  },
+  "live_sequence": [
+    { "step": "French control released and reader available", "status": "not_run", "transaction": null },
+    { "step": "Spanish v1 held after review", "status": "not_run", "transaction": null },
+    { "step": "Spanish v1 release denied", "status": "simulated_direct_mode", "failure_mode": "simulation assertion ONLY_PRESERVED_EDITION_CAN_BE_RELEASED; no on-chain transaction was attempted", "transaction": null },
+    { "step": "Spanish v2 preserved and released", "status": "simulated_direct_mode", "transaction": null },
+    { "step": "Reader returns exact Spanish v2 and digest", "status": "simulated_direct_mode_and_frontend_unit_test", "transaction": null },
+    { "step": "Spanish v1 remains inspectable", "status": "simulated_direct_mode", "transaction": null }
+  ],
+  "transactions": [],
+  "hosting": {
+    "status": "not_deployed",
+    "public_url": null,
+    "reason": "No authenticated free hosting account was available for this project."
+  },
+  "portal": {
+    "draft": "docs/portal-draft.md",
+    "submitted": false,
+    "repository_visibility_changed": false,
+    "required_separate_evidence_type": "GenLayer Explorer Contract",
+    "required_explorer_entry_status": "pending_contract_deployment"
+  }
+}

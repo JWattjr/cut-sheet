@@ -1,0 +1,13 @@
+node_modules/
+.venv/
+dist/
+artifacts/
+.genvm-runtime/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.vercel/
+.impeccable/review/

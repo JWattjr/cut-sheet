@@ -1,0 +1,40 @@
+{
+  "mode": "operate",
+  "world": "Bilingual publication proof sheet",
+  "source": "The user brief pins the visual language of a publication proofing desk. The interface treats each language edition as a proof leaf with exact text, revision lineage, and a release mark.",
+  "buildPath": "code-led for this run because the user explicitly asked to start implementation and delegated routine design choices; this is not stored as a project default.",
+  "firstViewport": "At 1440px, show Cut Sheet and the travel-grant notice title above a single proof surface. The full English source passage and Spanish v1 disputed text appear side by side, with the changed promise highlighted in the Spanish line and the Spanish HOLD state visible in the same viewport. A French language control visibly reads AVAILABLE. Below the dispute, show the exact corrected Spanish v2 text and its release state. The Inspect this correction link opens v1's immutable record. Do not use a dataset table, generic metric cards, or a numeric score.",
+  "visitorPath": "Read the English promise and the Spanish reversal, inspect the highlighted clauses, then compare the corrected Spanish successor. Select French to confirm its independent release remains available. Connect a wallet only when submitting an edition, raising or advancing review, cancelling a pending review, or releasing a preserved result. The reader pane reports a fresh contract read and digest check, or an explicit unavailable state.",
+  "signatureInteraction": "Selecting the disputed phrase draws one thin proof rule from the source's permission-to-apply sentence to the Spanish promise of receipt. The line is a text comparison aid, not a decorative graph. Its reduced-motion fallback is a static underline and visible textual explanation.",
+  "crossSurfaceReach": "Reuse the proof-leaf grammar for successor history, review evidence, and the read-only reader: title and language in the margin, the exact text as the page, and a plainly labeled state mark. The reader uses the same language control but omits publisher actions.",
+  "honestRisk": "The proof-sheet metaphor can become too dense on small screens. Preserve full text size and reading order by stacking source, translation, and successor vertically; never compress the passages into a tiny comparison grid.",
+  "visualSystem": {
+    "materials": "Warm uncoated paper, crisp ink, fine registration rules, and small stamped state marks. Use CSS geometry and real text only; no fake paper texture or illustrative SVG.",
+    "palette": "Paper ivory and near-black ink carry the reading surface; one vermilion correction mark highlights the changed promise; deep blue ink marks released text. State always includes a word and icon, so color is never the only signal.",
+    "type": "Source Serif 4 for notice passages and editorial headings; IBM Plex Sans for controls, navigation, language labels, and state. Keep body text at a comfortable measure and preserve Spanish accents.",
+    "topology": "Two aligned text columns on desktop, with the source as a stable reference and the selected translation as the active proof leaf. French and Spanish are language tabs, not rows in a dataset. Mobile stacks text in reading order.",
+    "controlsAndStates": "Actions are plain labeled controls. Draft, held, pending consensus, preserved, released, cancelled, changed, insufficient, unavailable, and digest mismatch are textual states with distinct non-color marks.",
+    "motion": "One authored left-to-right proof registration on phrase selection. No entrance sequence; content is visible before the interaction runs. Honor reduced motion."
+  },
+  "groundedDirections": [
+    "Newspaper copy-desk proof page: familiar editorial marks, exact line-level comparison, and a visible correction history.",
+    "Translator's interlinear draft: source and translation align closely, but risks reading as a linguistic worksheet rather than publication control.",
+    "Government gazette proof slip: public-notice context and formal release marks, with a narrow print-first rhythm.",
+    "Legal copy proof with margin annotations: evidence and immutable edits are legible, though the tone can become legalistic.",
+    "Bilingual publication proof sheet: parallel language passages, visible correction marks, and a release state on each edition; strongest fit for the publisher's actual work.",
+    "Public-information notice board: useful language wayfinding, but weaker for sentence-level evidence.",
+    "Archive edition ledger: strong revision lineage, but too history-led for the first viewport's meaning reversal."
+  ],
+  "challengerVerdicts": [
+    { "id": "operate-c-emission-line-rail", "verdict": "declined", "audienceIdentification": "loses", "productClarity": "loses", "reason": "A spectral rail is detached from the publisher's proofing scene and would encode states in an unfamiliar notation." },
+    { "id": "pop-culture-shelf-streaming-title-card-wall", "verdict": "declined", "audienceIdentification": "loses", "productClarity": "loses", "reason": "Poster tiles and catalog navigation hide the exact passages and imply media browsing." },
+    { "id": "digital-design-canon-warm-consumer-app-surface", "verdict": "competitive", "audienceIdentification": "loses", "productClarity": "holds", "reason": "Plain controls and generous touch targets help task clarity, while generic cards do not identify publication work." },
+    { "id": "editorial-sequence-montage-botanical-folio-season", "verdict": "declined", "audienceIdentification": "loses", "productClarity": "loses", "reason": "A botanical lifecycle would turn immutable edition history into an unrelated illustration." },
+    { "id": "notation-diagram-systems-labanotation", "verdict": "declined", "audienceIdentification": "loses", "productClarity": "loses", "reason": "Dance notation's central staff and coded blocks would compete with natural-language reading." },
+    { "id": "vernacular-ephemera-boarding-pass-and-gate-board", "verdict": "competitive", "audienceIdentification": "holds", "productClarity": "loses", "reason": "A travel notice has some audience resonance and the persistent change signal helps, but flight rows would distort the edition workflow." }
+  ],
+  "raises": [
+    "Warm consumer surface: use comfortable touch targets and plain action labels without adopting its card grid or rounded consumer chrome.",
+    "Boarding-pass change signal: keep a held or changed state visibly marked until the reader can inspect it, without borrowing airport language."
+  ]
+}
