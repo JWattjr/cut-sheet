@@ -86,7 +86,7 @@ In the live branch, the desk presents fresh contract state only after the config
 **Key Characteristics:**
 - Exact source and translation text lead; metadata and actions support the proofing task.
 - Red marks meaning changes; blue marks released or freshly verified material.
-- Status words remain visible alongside state color and icon cues.
+- Status words remain visible; color and icons support state at a glance.
 - Authored preview content is explicitly separated from live chain state.
 
 ## Colors
@@ -146,16 +146,16 @@ Buttons, fields, sheets, panels, and most status marks use square corners. Thin 
 The proof sheet is the signature component: a strong top rule, criterion note, aligned source and translation leaves, a static comparison bridge, then the successor and its release mark. The changed Spanish promise receives a pale red highlight and inset underline. In the current implementation, this highlight and bridge are static; selecting a phrase does not trigger a drawn connector. The bridge includes explanatory text so meaning change is not encoded by the line alone.
 
 ### Status stamps
-Compact bordered stamps identify submitted, held/pending consensus, preserved/awaiting release, changed/held, insufficient, cancelled, released, superseded, finalized, unavailable, and demo states. Use the red family for changed or warning states, blue for released/verified states, and quiet neutral for draft, setup, or demo labels. The stamp contains the readable status, with surrounding text or icons where useful.
+Compact bordered stamps identify submitted, held/pending consensus, preserved/awaiting release, changed/held, insufficient, cancelled, released, superseded, and finalized editions. Use the red family for changed or warning states, blue for released/verified states, and quiet neutral for draft or demo labels. The stamp contains the readable status. Reader setup, loading, unavailable, and cleared states use their own textual headings and supporting icons; not every state is a stamp.
 
 ### Buttons and text actions
 Publisher actions are square, plainly labeled controls. The primary action uses ink, secondary workflow actions use an outline, and release uses blue. Enabled hover states shift background or border; disabled actions reduce opacity and use a not-allowed cursor. Text actions remain underlined links or link-like buttons with a darker hover color. Wallet connection, refresh, review, cancellation, and release remain explicit actions rather than decorative controls.
 
 ### Reader and language tabs
-The reader uses Spanish and French tabs with a bottom rule for the selected language. Its content state is one of setup, loading, unavailable, or cleared. The cleared state pairs the exact edition with a cleared stamp, fresh-read and SHA-256 confirmation, review reference, and read time. The French availability stamp is tied to the matching French edition ID, so an older read cannot mark a different edition as currently available. Demo copy remains visible in the proof surface, never as a replacement reader result.
+The reader uses Spanish and French tabs with a bottom rule for the selected language. Its content state is one of setup, loading, unavailable, or cleared. The cleared state pairs the exact edition with a cleared stamp, fresh-read and SHA-256 confirmation, review reference, and read time. The French availability stamp is tied to the matching French edition ID, so a read for a different edition cannot mark it as currently available. Overlapping reads update the reader only when they are still the latest request for that language. Demo copy remains visible in the proof surface, never as a replacement reader result.
 
 ### Forms, records, and transaction feedback
-Inputs and selects use a light field surface, thin warm-gray stroke, square corners, and visible labels. The review controls show role and contract gates next to the actions. Transaction feedback separates fee estimation, wallet confirmation, pending consensus, finalized success, and failure, with an explorer transaction link when a hash exists. Edition inspection pairs exact text with edition ID, digest, state, and available review evidence; the local preview explicitly labels its digest calculation.
+Inputs and selects use a light field surface, thin warm-gray stroke, square corners, and visible labels. The review controls show role and contract gates next to the actions. Transaction feedback separates fee estimation, wallet confirmation, pending consensus, finalized success, and failure, with an explorer transaction link when a hash exists. Release is publisher-gated until the selected edition has a finalized PRESERVED review, and the write includes the current manifest pointer for that language. Edition inspection pairs exact text with edition ID, digest, state, and available review evidence; the local preview explicitly labels its digest calculation.
 
 ### Motion and accessibility
 The current motion is limited to short control-color transitions, smooth in-page scrolling, and a rotating loading indicator. Honor reduced-motion preferences by stopping smooth scroll and reducing transitions and animation. No entrance sequence or phrase-selection animation is part of the current implementation.
