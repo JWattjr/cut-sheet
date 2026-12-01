@@ -9,7 +9,7 @@
 - **Description:** Cut Sheet lets a publisher freeze a source notice and criterion, resolve a meaning-changing translation through GenLayer, and release only an immutable edition whose exact text and source version received a `PRESERVED` ruling. Each language has an independent release manifest. Readers receive a fresh contract result only after the text digest verifies. The travel-grant example and translations are authored demo material.
 - **Category:** Developer tools / publishing infrastructure (select the closest available Portal category).
 - **Network** — GenLayer StudioNet, chain ID 61999.
-- **Live demo:** Pending authenticated free hosting; no public preview URL is available.
+- **Live demo** — [Cut Sheet on Vercel](https://cut-sheet.vercel.app/). Opens without signing in or connecting a wallet.
 - **Source repository** — [JWattjr/cut-sheet](https://github.com/JWattjr/cut-sheet), public.
 - **Contract address** — `0x09a80d10076D508b8612bd965c5cd947229954A7`.
 
@@ -26,6 +26,6 @@
 | Transaction | [Corrected Spanish adjudication](https://explorer-studio.genlayer.com/tx/0x020005ab44ebd96c42690ddf53f1d2ce772c85a4c72ee4c76a6370bdce1826ad) | Finalized as `PRESERVED`. |
 | Transaction | [Corrected Spanish release](https://explorer-studio.genlayer.com/tx/0xeba4de61df671e69df2c2852c05c7c356227eec16026586489d811c3c24a9a17) | The browser reader returned Spanish v2 and verified its digest. French remained available. |
 | Source revision | [Contract source at the proof revision](https://github.com/JWattjr/cut-sheet/blob/51ff1714d44fbf2711089f536858375c863265d7/contracts/cut_sheet.py) | The proof manifest records the SHA-256 digest of the deployed source at this revision. |
-| Live demo | Hosted preview | Pending authenticated free hosting. |
+| Live demo | [Cut Sheet on Vercel](https://cut-sheet.vercel.app/) | The public reader returned the exact cleared `es-v2` and `fr-v1` editions and verified both digests. |
 
-Add the verified contract address link as its own **GenLayer Explorer Contract** entry. The [live proof journal](../proof/studionet-live.json) also records the Spanish v1 release denial from StudioNet simulation. That simulation had no broadcast transaction.
+Add the verified contract address link as its own **GenLayer Explorer Contract** entry. The live proof journal also records the Spanish v1 release denial from StudioNet simulation. That simulation had no broadcast transaction. [Live proof journal](../proof/studionet-live.json) · [Reviewer walkthrough](reviewer-walkthrough.md)

@@ -1,5 +1,7 @@
 # Reviewer walkthrough
 
+Open the live app to compare the English source, the disputed Spanish edition, and the exact correction. The proof desk and reader open without a wallet. [Live demo](https://cut-sheet.vercel.app/)
+
 ## Three-minute evidence review
 
 1. The English notice says residents may apply for limited funding and that an application does not guarantee an award. Spanish v1 says residents will receive funding if they apply. GenLayer recorded `CHANGED` for that edition and `PRESERVED` for a faithful paraphrase using different words. [Spanish v1 ruling](https://explorer-studio.genlayer.com/tx/0x73c29aa1d24198687da0d2d9229b50d38eff01751ec5b138ce1c7b9f487230c6) · [Paraphrase ruling](https://explorer-studio.genlayer.com/tx/0x247c909609a0dd4c294f7123b0b4a349199f036d94b3123fac073d57d433b90e)
@@ -8,17 +10,15 @@
 
 ## Walk through the app
 
-Follow the [README](../README.md) to open the local app while Vercel publishing awaits identity verification. The proof desk and reader open without a wallet.
-
 1. Compare the source, Spanish v1 and Spanish v2 in the featured notice. Choose **Inspect this correction** to open the immutable v2 record in the desk.
 2. Open the Spanish reader and check `es-v2`, then choose **Open French reader** and check `fr-v1`. Each fresh cleared read shows the text, SHA-256 digest, and review reference.
 3. Open Spanish v1 from the edition history and compare the original ruling with the current reader result.
 
-The preview has been inspected at 1440×900 and 390×844. Desktop places the source, disputed Spanish, exact correction, and French control in the first view. Mobile stacks the passages in reading order.
+The public app was checked at desktop and mobile widths, including 1440×900 and 390×844 without horizontal overflow. Desktop places the source, disputed Spanish, exact correction, and French control in the first view. Mobile stacks the passages in reading order.
 
 ## Evidence status
 
-- The public StudioNet contract uses the same source bytes checked locally. The app runs locally and reads the deployed contract.
+- The public StudioNet contract uses the same source bytes checked locally. The Vercel app reads that deployment and showed fresh SHA-256 verification for `es-v2` and `fr-v1` while signed out. [Live demo](https://cut-sheet.vercel.app/)
 - The [proof manifest](../proof/proof-manifest.json) links the finalized StudioNet transactions and records release simulation evidence separately.
 - The Direct Mode tests exercise permissions and contract state with mocked LLM judgments.
 - The contract page was verified against stable StudioNet, chain ID 61999. [GenLayer Explorer Contract](https://explorer-studio.genlayer.com/address/0x09a80d10076D508b8612bd965c5cd947229954A7)

@@ -71,9 +71,32 @@
     }
   },
   "hosting": {
-    "status": "not_deployed",
-    "public_url": null,
-    "reason": "The Vercel Hobby deployment is waiting for account identity verification."
+    "status": "production_ready",
+    "provider": "Vercel",
+    "deployment_method": "Vercel Drop static production upload",
+    "frontend_build_revision": "c5b49aa",
+    "public_url": "https://cut-sheet.vercel.app/",
+    "verified_on": "2026-12-01",
+    "browser_verification": {
+      "access": "signed out, without a connected wallet",
+      "layout_viewports": ["1440x900", "390x844"],
+      "horizontal_overflow": false,
+      "correction_inspection": "opened from the featured notice",
+      "studio_reader": {
+        "es-v2": {
+          "status": "CLEARED",
+          "fresh_final_state_read": true,
+          "content_sha256": "f167c8d58435e1b93efb14ce8b72c9adcec2647d3c1a4d267dd35beb468af1bc",
+          "digest_verified": true
+        },
+        "fr-v1": {
+          "status": "CLEARED",
+          "fresh_final_state_read": true,
+          "content_sha256": "dd0772deef02d461434007f93be33e0beb47192871285a72a40b91d60bd602a7",
+          "digest_verified": true
+        }
+      }
+    }
   },
   "portal": {
     "draft": "docs/portal-draft.md",

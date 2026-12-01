@@ -2,7 +2,7 @@
 
 Cut Sheet is a publication proofing desk for exact language editions of a public notice. A fixed GenLayer contract records each immutable passage, reviews its meaning against a frozen source version, and releases only the edition that received a `PRESERVED` ruling. The reader returns contract state and checks the returned text digest before displaying it as cleared.
 
-The fictional travel grant uses authored demo passages. Cut Sheet is deployed on stable StudioNet, chain ID 61999. The proof desk and reader can query that deployment directly. [GenLayer Explorer Contract](https://explorer-studio.genlayer.com/address/0x09a80d10076D508b8612bd965c5cd947229954A7) · [Finalized deployment transaction](https://explorer-studio.genlayer.com/tx/0x80bcb2cb7653f7c3762bcf0291b8a8912e57a8dbe0d321fa373ec38f74cb9b19)
+The public demo opens to the authored travel-grant notice without a wallet. Its reader retrieves cleared Spanish and French editions from stable StudioNet, chain ID 61999. [Live demo](https://cut-sheet.vercel.app/) · [GenLayer Explorer Contract](https://explorer-studio.genlayer.com/address/0x09a80d10076D508b8612bd965c5cd947229954A7) · [Finalized deployment transaction](https://explorer-studio.genlayer.com/tx/0x80bcb2cb7653f7c3762bcf0291b8a8912e57a8dbe0d321fa373ec38f74cb9b19)
 
 ## Run locally
 
@@ -57,5 +57,3 @@ The outcomes are `PRESERVED`, `CHANGED`, and `INSUFFICIENT`; there is no numeric
 - [Reviewer walkthrough](docs/reviewer-walkthrough.md) — the intended three-minute product proof and current limitations.
 - [Deployment runbook](docs/deployment-runbook.md) — exact testnet identity and release steps.
 - [Builder → Projects draft](docs/portal-draft.md) — paste-ready project copy and evidence slots; draft only.
-
-The frontend runs locally against the public StudioNet contract. The Portal handoff is a draft. Public frontend hosting remains pending.
