@@ -40,7 +40,7 @@ Copy `.env.example` to `.env.local` for the local Vite process, or enter the val
 
 The app uses a browser wallet only for state-changing actions. Never place a private key, seed phrase, or API secret in a `VITE_` variable or this repository. The endpoint and address entered in the reader panel are held in that tab only.
 
-As checked on 2026-11-30, GenLayer's network page lists Clarke's GenLayer RPC as **not published yet**. It lists `https://rpc.testnet-chain.genlayer.com` as the underlying chain RPC and says intelligent-contract reads require a GenLayer node RPC. Bradbury requires a Phase 3 node endpoint and identity checks; no endpoint was verified for this handoff. Read the [official network guide](https://docs.genlayer.com/developers/networks) and [deployment guide](https://docs.genlayer.com/developers/intelligent-contracts/deploying) before setting values or signing. The front end is pinned to `genlayer-js` 2.2.0.
+As checked on 2026-12-01, GenLayer's network page lists Clarke's GenLayer RPC as **not published yet**. It lists `https://rpc.testnet-chain.genlayer.com` as the underlying chain RPC and says intelligent-contract reads require a GenLayer node RPC. Bradbury requires a Phase 3 node endpoint and identity checks; no endpoint was verified for this handoff. Read the [official network guide](https://docs.genlayer.com/developers/networks) and [deployment guide](https://docs.genlayer.com/developers/intelligent-contracts/deploying) before setting values or signing. The front end is pinned to `genlayer-js` 2.2.0.
 
 See [the deployment runbook](docs/deployment-runbook.md) for the checks required before any testnet write.
 
