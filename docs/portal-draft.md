@@ -25,7 +25,7 @@
 | Transaction | [French control release](https://explorer-studio.genlayer.com/tx/0xe450a2c773b1561f8116a5487ea6b0599479ddbe6c4797f8cf9be4c53ceca72c) | The reader returned French while Spanish was held. |
 | Transaction | [Corrected Spanish adjudication](https://explorer-studio.genlayer.com/tx/0x020005ab44ebd96c42690ddf53f1d2ce772c85a4c72ee4c76a6370bdce1826ad) | Finalized as `PRESERVED`. |
 | Transaction | [Corrected Spanish release](https://explorer-studio.genlayer.com/tx/0xeba4de61df671e69df2c2852c05c7c356227eec16026586489d811c3c24a9a17) | The browser reader returned Spanish v2 and verified its digest. French remained available. |
-| Source revision | Local Git revision from the project checkout | Recorded in `proof/proof-manifest.json`; not a public repository URL. |
+| Source revision | [Contract source at the proof revision](https://github.com/JWattjr/cut-sheet/blob/51ff1714d44fbf2711089f536858375c863265d7/contracts/cut_sheet.py) | The proof manifest records the SHA-256 digest of the deployed source at this revision. |
 | Live demo | Hosted preview | Pending authenticated free hosting. |
 
 Add the verified contract address link as its own **GenLayer Explorer Contract** entry. The [live proof journal](../proof/studionet-live.json) also records the Spanish v1 release denial from StudioNet simulation. That simulation had no broadcast transaction.
