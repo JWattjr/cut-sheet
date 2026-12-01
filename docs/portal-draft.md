@@ -10,7 +10,7 @@
 - **Category:** Developer tools / publishing infrastructure (select the closest available Portal category).
 - **Network** — GenLayer StudioNet, chain ID 61999.
 - **Live demo:** Pending authenticated free hosting; no public preview URL is available.
-- **Source repository:** Pending a user-approved hosting destination. A local source revision will be recorded in the proof manifest; no repository visibility change has been made.
+- **Source repository** — [JWattjr/cut-sheet](https://github.com/JWattjr/cut-sheet), public.
 - **Contract address** — `0x09a80d10076D508b8612bd965c5cd947229954A7`.
 
 ## Evidence entries

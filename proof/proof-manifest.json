@@ -2,6 +2,7 @@
   "project": "Cut Sheet",
   "captured_on": "2026-12-01",
   "source_revision": "51ff1714d44fbf2711089f536858375c863265d7",
+  "source_repository": "https://github.com/JWattjr/cut-sheet",
   "contract": {
     "address": "0x09a80d10076D508b8612bd965c5cd947229954A7",
     "network": "StudioNet",
@@ -72,12 +73,12 @@
   "hosting": {
     "status": "not_deployed",
     "public_url": null,
-    "reason": "No authenticated free hosting account was available for this project."
+    "reason": "The Vercel Hobby deployment is waiting for account identity verification."
   },
   "portal": {
     "draft": "docs/portal-draft.md",
     "submitted": false,
-    "repository_visibility_changed": false,
+    "repository_visibility": "public_at_creation",
     "required_separate_evidence_type": "GenLayer Explorer Contract",
     "required_explorer_entry_status": "verified_and_added_to_draft"
   }
