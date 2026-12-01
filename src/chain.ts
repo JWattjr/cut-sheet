@@ -21,14 +21,15 @@ const EXPECTED_CHAIN_ID: Record<NetworkName, string> = {
 };
 
 const sessionConfig: Partial<Record<NetworkName, { address: string; endpoint: string }>> = {};
+const STUDIO_DEMO_CONTRACT = "0x09a80d10076D508b8612bd965c5cd947229954A7";
 
 export function setSessionConnection(network: NetworkName, address: string, endpoint: string): void {
   sessionConfig[network] = { address: address.trim(), endpoint: endpoint.trim() };
 }
 
 export function contractAddress(network: NetworkName): string {
-  const address = network === configuredNetwork() ? import.meta.env.VITE_CUT_SHEET_ADDRESS : "";
-  return sessionConfig[network]?.address ?? (address ?? "").trim();
+  const address = network === configuredNetwork() ? import.meta.env.VITE_CUT_SHEET_ADDRESS : undefined;
+  return sessionConfig[network]?.address ?? address?.trim() ?? (network === "studionet" ? STUDIO_DEMO_CONTRACT : "");
 }
 
 export function rpcEndpoint(network: NetworkName): string {
