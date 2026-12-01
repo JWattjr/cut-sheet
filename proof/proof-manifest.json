@@ -1,14 +1,18 @@
 {
   "project": "Cut Sheet",
   "captured_on": "2026-12-01",
-  "source_revision": "2d1e856b553f0e7885aaa0682c5ee77e13ec5e45",
+  "source_revision": "51ff1714d44fbf2711089f536858375c863265d7",
   "contract": {
-    "address": null,
-    "network": "testnetClarke",
+    "address": "0x09a80d10076D508b8612bd965c5cd947229954A7",
+    "network": "StudioNet",
+    "chain_id": 61999,
     "runner": "py-genlayer:kzybg95x1gn21dw72m7hyg0maaap04n4nx55j9yt6fkdqxtz6bz0",
-    "deployment_status": "not_deployed",
-    "explorer_contract_evidence": null,
-    "explorer_verification": "not_applicable_no_contract"
+    "deployment_status": "finalized_success",
+    "deployment_transaction": "https://explorer-studio.genlayer.com/tx/0x80bcb2cb7653f7c3762bcf0291b8a8912e57a8dbe0d321fa373ec38f74cb9b19",
+    "source_sha256": "ddffa8616acd7118fc12a43ad3fbd19dfe113847142ed0858c13b64e335b1512",
+    "source_verification": "deployed_bytes_match_local_contract",
+    "explorer_contract_evidence": "https://explorer-studio.genlayer.com/address/0x09a80d10076D508b8612bd965c5cd947229954A7",
+    "explorer_verification": "opened_direct_contract_page_verified_address_and_studionet"
   },
   "local_checks": {
     "frontend_tests": { "status": "passed", "count": 6, "command": "npm run test" },
@@ -16,25 +20,36 @@
     "direct_contract_tests": { "status": "passed", "count": 8, "command": ".venv/Scripts/python.exe -m pytest tests/direct -q" },
     "genvm_lint": { "status": "passed", "command": "python scripts/run_genvm_lint.py check contracts/cut_sheet.py --json" },
     "contract_schema": { "status": "passed", "command": "python scripts/run_genvm_lint.py schema contracts/cut_sheet.py --json" },
-    "browser_desktop": { "status": "passed", "viewport": "1440x900", "notes": "Source, disputed Spanish, exact correction, and French control visible together; all demo states explicitly say not on chain." },
-    "browser_mobile": { "status": "passed", "viewport": "390x844", "notes": "Passages stack in reading order with readable text and no visible horizontal clipping." }
+    "browser_desktop": { "status": "passed", "viewport": "1440x900", "notes": "The first viewport contains the French control. The browser returned the exact cleared Spanish and French editions with SHA-256 verification on StudioNet." },
+    "browser_mobile": { "status": "passed", "viewport": "390x844", "notes": "No horizontal overflow. The StudioNet reader retained its digest verification." }
   },
   "live_consensus": {
-    "status": "not_run",
-    "disputed_span_reversal": "not_run_no_genlayer_rpc",
-    "faithful_paraphrase": "not_run_no_genlayer_rpc",
-    "reason": "The official network guide lists Clarke's GenLayer RPC as not published. No Bradbury Phase 3 GenLayer RPC endpoint was verified for this run. Direct Mode uses mocked judgments and is not consensus evidence.",
-    "consensus_receipts": []
+    "status": "finalized_on_studionet",
+    "disputed_span_reversal": "CHANGED",
+    "faithful_paraphrase": "PRESERVED",
+    "journal": "proof/studionet-live.json",
+    "consensus_receipts": [
+      "https://explorer-studio.genlayer.com/tx/0x73c29aa1d24198687da0d2d9229b50d38eff01751ec5b138ce1c7b9f487230c6",
+      "https://explorer-studio.genlayer.com/tx/0x247c909609a0dd4c294f7123b0b4a349199f036d94b3123fac073d57d433b90e"
+    ]
   },
   "live_sequence": [
-    { "step": "French control released and reader available", "status": "not_run", "transaction": null },
-    { "step": "Spanish v1 held after review", "status": "not_run", "transaction": null },
-    { "step": "Spanish v1 release denied", "status": "simulated_direct_mode", "failure_mode": "simulation assertion ONLY_PRESERVED_EDITION_CAN_BE_RELEASED; no on-chain transaction was attempted", "transaction": null },
-    { "step": "Spanish v2 preserved and released", "status": "simulated_direct_mode", "transaction": null },
-    { "step": "Reader returns exact Spanish v2 and digest", "status": "simulated_direct_mode_and_frontend_unit_test", "transaction": null },
-    { "step": "Spanish v1 remains inspectable", "status": "simulated_direct_mode", "transaction": null }
+    { "step": "French control released and reader available while Spanish was held", "status": "verified_on_studionet", "transaction": "https://explorer-studio.genlayer.com/tx/0xe450a2c773b1561f8116a5487ea6b0599479ddbe6c4797f8cf9be4c53ceca72c" },
+    { "step": "Spanish v1 held after review", "status": "verified_on_studionet", "transaction": "https://explorer-studio.genlayer.com/tx/0x73c29aa1d24198687da0d2d9229b50d38eff01751ec5b138ce1c7b9f487230c6" },
+    { "step": "Spanish v1 release denied", "status": "simulated_on_studionet", "failure_mode": "StudioNet gen_call returned error -32000 and a GenVM receipt with ONLY_PRESERVED_EDITION_CAN_BE_RELEASED. No transaction was broadcast.", "transaction": null },
+    { "step": "Spanish v2 preserved and released", "status": "verified_on_studionet", "transaction": "https://explorer-studio.genlayer.com/tx/0xeba4de61df671e69df2c2852c05c7c356227eec16026586489d811c3c24a9a17" },
+    { "step": "Reader returns exact Spanish v2 and digest; French remains available", "status": "verified_on_studionet_and_browser", "transaction": null },
+    { "step": "Spanish v1 remains inspectable", "status": "verified_on_studionet", "transaction": null }
   ],
-  "transactions": [],
+  "transactions": {
+    "deployment": "https://explorer-studio.genlayer.com/tx/0x80bcb2cb7653f7c3762bcf0291b8a8912e57a8dbe0d321fa373ec38f74cb9b19",
+    "spanish_v1_ruling": "https://explorer-studio.genlayer.com/tx/0x73c29aa1d24198687da0d2d9229b50d38eff01751ec5b138ce1c7b9f487230c6",
+    "paraphrase_ruling": "https://explorer-studio.genlayer.com/tx/0x247c909609a0dd4c294f7123b0b4a349199f036d94b3123fac073d57d433b90e",
+    "french_v1_ruling": "https://explorer-studio.genlayer.com/tx/0x33843d8d5aae02fa2798e4c705f5d35bab536884f32c0135304ea3f704168f0f",
+    "french_v1_release": "https://explorer-studio.genlayer.com/tx/0xe450a2c773b1561f8116a5487ea6b0599479ddbe6c4797f8cf9be4c53ceca72c",
+    "spanish_v2_ruling": "https://explorer-studio.genlayer.com/tx/0x020005ab44ebd96c42690ddf53f1d2ce772c85a4c72ee4c76a6370bdce1826ad",
+    "spanish_v2_release": "https://explorer-studio.genlayer.com/tx/0xeba4de61df671e69df2c2852c05c7c356227eec16026586489d811c3c24a9a17"
+  },
   "rpc_preflight": {
     "checked_on": "2026-12-01",
     "public_chain": {
@@ -64,6 +79,6 @@
     "submitted": false,
     "repository_visibility_changed": false,
     "required_separate_evidence_type": "GenLayer Explorer Contract",
-    "required_explorer_entry_status": "pending_contract_deployment"
+    "required_explorer_entry_status": "verified_and_added_to_draft"
   }
 }

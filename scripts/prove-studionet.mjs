@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync, existsSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import { createAccount, createClient, isSuccessful } from "genlayer-js";
+import { abi, createAccount, createClient, isSuccessful } from "genlayer-js";
 import { studionet } from "genlayer-js/chains";
 import { TransactionHashVariant } from "genlayer-js/types";
 import { CASE } from "../src/data.ts";
@@ -106,17 +106,29 @@ try {
     await verifyReader("spanish_while_held", "es");
   }
   if (!journal.reads.spanish_v1_denial) {
-    try {
-      await client.simulateWriteContract({
-        address, functionName: "release_edition", args: [...disputed, ""],
-        transactionHashVariant: TransactionHashVariant.LATEST_FINAL,
-      });
-      throw new Error("The unsupported release simulation unexpectedly succeeded");
-    } catch (error) {
-      assert.match(String(error.message), /ONLY_PRESERVED_EDITION_CAN_BE_RELEASED/);
-      journal.reads.spanish_v1_denial = { kind: "rpc_simulation_denial", error: "ONLY_PRESERVED_EDITION_CAN_BE_RELEASED" };
-      save();
-    }
+    const calldata = abi.calldata.encode(abi.calldata.makeCalldataObject("release_edition", [...disputed, ""]));
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(20000),
+      body: JSON.stringify({
+        jsonrpc: "2.0", id: 1, method: "gen_call",
+        params: [{
+          type: "write", from: account.address, to: address,
+          data: abi.transactions.serialize([calldata, false]),
+          transaction_hash_variant: TransactionHashVariant.LATEST_FINAL,
+        }],
+      }),
+    });
+    const { error } = await response.json();
+    const receipt = error?.data?.receipt;
+    assert.equal(error?.code, -32000, "Expected an RPC execution error from the release simulation");
+    assert.equal(receipt?.execution_result, "ERROR");
+    const message = Buffer.from(receipt.result, "base64").subarray(1).toString("utf8");
+    assert.equal(message, "[BUSINESS] ONLY_PRESERVED_EDITION_CAN_BE_RELEASED");
+    journal.reads.spanish_v1_denial = { kind: "rpc_simulation_denial", rpc_code: error.code, error: message };
+    save();
+    console.log("Spanish v1 release denied in simulation");
   }
   await write("spanish_v2_submitted", "submit_edition", CASE.source.version, "es", CASE.corrected.version, CASE.corrected.text);
   const successor = await review("spanish_v2", await findEdition("es", CASE.corrected.version), "Verify permission to apply and uncertainty of an award.", "PRESERVED");

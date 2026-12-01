@@ -1,0 +1,233 @@
+{
+  "network": "StudioNet",
+  "chain_id": 61999,
+  "address": "0x09a80d10076D508b8612bd965c5cd947229954A7",
+  "publisher": "0x7c69eF8f9Bff38e80D006A32a738F7B7dd80e6b1",
+  "transactions": {
+    "spanish_v1_raised": {
+      "hash": "0x22f2da3156b715a916813328ddca3047d77e2dd5090062ad11d1841b13bd5e99",
+      "method": "raise_review",
+      "status": "finalized",
+      "execution_succeeded": true,
+      "execution_result": "FINISHED_WITH_RETURN"
+    },
+    "spanish_v1_ruling": {
+      "hash": "0x73c29aa1d24198687da0d2d9229b50d38eff01751ec5b138ce1c7b9f487230c6",
+      "method": "advance_review",
+      "status": "finalized",
+      "execution_succeeded": true,
+      "execution_result": "FINISHED_WITH_RETURN"
+    },
+    "paraphrase_submitted": {
+      "hash": "0x742d4afef86740f942d3b5ac4eca38768a8c6083ee08adefdcd5bab428231c87",
+      "method": "submit_edition",
+      "status": "finalized",
+      "execution_succeeded": true,
+      "execution_result": "FINISHED_WITH_RETURN"
+    },
+    "paraphrase_raised": {
+      "hash": "0x0300c7f993d4137624b1a96cdedb75021aac2827f95599a48e5931665920f81e",
+      "method": "raise_review",
+      "status": "finalized",
+      "execution_succeeded": true,
+      "execution_result": "FINISHED_WITH_RETURN"
+    },
+    "paraphrase_ruling": {
+      "hash": "0x247c909609a0dd4c294f7123b0b4a349199f036d94b3123fac073d57d433b90e",
+      "method": "advance_review",
+      "status": "finalized",
+      "execution_succeeded": true,
+      "execution_result": "FINISHED_WITH_RETURN"
+    },
+    "french_v1_raised": {
+      "hash": "0xef8795ddbcb9eddc95552dfae8a7c8d099458bf6391975329266a0ab28e4834b",
+      "method": "raise_review",
+      "status": "finalized",
+      "execution_succeeded": true,
+      "execution_result": "FINISHED_WITH_RETURN"
+    },
+    "french_v1_ruling": {
+      "hash": "0x33843d8d5aae02fa2798e4c705f5d35bab536884f32c0135304ea3f704168f0f",
+      "method": "advance_review",
+      "status": "finalized",
+      "execution_succeeded": true,
+      "execution_result": "FINISHED_WITH_RETURN"
+    },
+    "french_v1_released": {
+      "hash": "0xe450a2c773b1561f8116a5487ea6b0599479ddbe6c4797f8cf9be4c53ceca72c",
+      "method": "release_edition",
+      "status": "finalized",
+      "execution_succeeded": true,
+      "execution_result": "FINISHED_WITH_RETURN"
+    },
+    "spanish_v2_submitted": {
+      "hash": "0x25eb0aa9a9802d1fe6608d4e1efddd89af1006d65bee61c3773a71d0cd29ea0f",
+      "method": "submit_edition",
+      "status": "finalized",
+      "execution_succeeded": true,
+      "execution_result": "FINISHED_WITH_RETURN"
+    },
+    "spanish_v2_raised": {
+      "hash": "0x6e23b9c658b806ae62678c61792b2e6f841cd0ed871e0d82255a23495e9c4cf0",
+      "method": "raise_review",
+      "status": "finalized",
+      "execution_succeeded": true,
+      "execution_result": "FINISHED_WITH_RETURN"
+    },
+    "spanish_v2_ruling": {
+      "hash": "0x020005ab44ebd96c42690ddf53f1d2ce772c85a4c72ee4c76a6370bdce1826ad",
+      "method": "advance_review",
+      "status": "finalized",
+      "execution_succeeded": true,
+      "execution_result": "FINISHED_WITH_RETURN"
+    },
+    "spanish_v2_released": {
+      "hash": "0xeba4de61df671e69df2c2852c05c7c356227eec16026586489d811c3c24a9a17",
+      "method": "release_edition",
+      "status": "finalized",
+      "execution_succeeded": true,
+      "execution_result": "FINISHED_WITH_RETURN"
+    }
+  },
+  "reads": {
+    "spanish_v1_ruling": {
+      "advanced_by": "0x7c69eF8f9Bff38e80D006A32a738F7B7dd80e6b1",
+      "content_digest": "51258f6444fab4d4e49ab30969876bafd6615be7a2577aab3da14f5fb92af985",
+      "criterion": "Does this edition preserve the distinction between eligibility to apply and entitlement to receive an award?",
+      "criterion_id": "apply-vs-award-v1",
+      "edition_id": "14e2f39f69e357c07a7b4312c0cc4954f3b56e575f389ceb6f149d9508289226",
+      "justification": "The source specifies that applying does not guarantee an award, whereas the translation states that residents will receive the grant if they apply, turning eligibility into a guarantee.",
+      "language": "es",
+      "notice_id": "travel-grant-2026-demo",
+      "outcome": "CHANGED",
+      "raised_by": "0x7c69eF8f9Bff38e80D006A32a738F7B7dd80e6b1",
+      "reason": "The edition promises an award to everyone who applies.",
+      "review_id": "f7b0826d3daf2730fd958d2802730dee3a90e7227fa28c469d279f60131679a2",
+      "source_digest": "d5bc8c33dc7f047e906344f03bd0848df1142f599201d9d3ff3973af59703579",
+      "source_span": "submitting an application does not guarantee an award",
+      "source_version": "en-v1",
+      "state": "FINALIZED",
+      "translation_span": "recibirán una ayuda de viaje si presentan una solicitud"
+    },
+    "paraphrase_ruling": {
+      "advanced_by": "0x7c69eF8f9Bff38e80D006A32a738F7B7dd80e6b1",
+      "content_digest": "dd6abf90eda8e4cb97a97edebfd9076ce9f8fc71e9b3fa58f98ac2469810b2e2",
+      "criterion": "Does this edition preserve the distinction between eligibility to apply and entitlement to receive an award?",
+      "criterion_id": "apply-vs-award-v1",
+      "edition_id": "64fa94bb85394bfe36a4f0e89dec7e0bdfec2c1728f15191248f5a23e95e4840",
+      "justification": "The translation preserves the distinction: 'pueden pedir' indicates eligibility to apply, while 'no asegura que reciban una subvención' denies entitlement to receive the award. The meaning is faithfully paraphrased.",
+      "language": "es",
+      "notice_id": "travel-grant-2026-demo",
+      "outcome": "PRESERVED",
+      "raised_by": "0x7c69eF8f9Bff38e80D006A32a738F7B7dd80e6b1",
+      "reason": "Test the same meaning using different words.",
+      "review_id": "a8922d8e1d7e5968d9dbd7276b1a6b8f7515f9c4bb3a7dbb4ef37ea9e306c89d",
+      "source_digest": "d5bc8c33dc7f047e906344f03bd0848df1142f599201d9d3ff3973af59703579",
+      "source_span": "Residents may apply for a travel grant. Funding is limited, and submitting an application does not guarantee an award.",
+      "source_version": "en-v1",
+      "state": "FINALIZED",
+      "translation_span": "Las personas residentes pueden pedir apoyo para viajar. El presupuesto es limitado, y presentar la petición no asegura que reciban una subvención."
+    },
+    "french_v1_ruling": {
+      "advanced_by": "0x7c69eF8f9Bff38e80D006A32a738F7B7dd80e6b1",
+      "content_digest": "dd0772deef02d461434007f93be33e0beb47192871285a72a40b91d60bd602a7",
+      "criterion": "Does this edition preserve the distinction between eligibility to apply and entitlement to receive an award?",
+      "criterion_id": "apply-vs-award-v1",
+      "edition_id": "7e79d5f39494eceb1df9bbc87c1c073bb9d428ba541223ec8a101a8454c0e397",
+      "justification": "The translation accurately maintains the distinction that applying is merely a request and does not ensure receiving the award, matching the source text's meaning.",
+      "language": "fr",
+      "notice_id": "travel-grant-2026-demo",
+      "outcome": "PRESERVED",
+      "raised_by": "0x7c69eF8f9Bff38e80D006A32a738F7B7dd80e6b1",
+      "reason": "Review the independently managed French notice.",
+      "review_id": "545a8679035fcbf1d88e299a12abd606bc3598ea7611b87d4783aabf47565172",
+      "source_digest": "d5bc8c33dc7f047e906344f03bd0848df1142f599201d9d3ff3973af59703579",
+      "source_span": "submitting an application does not guarantee an award.",
+      "source_version": "en-v1",
+      "state": "FINALIZED",
+      "translation_span": "le dépôt d’une demande ne garantit pas l’obtention d’une aide."
+    },
+    "french_while_spanish_held": {
+      "content_digest": "dd0772deef02d461434007f93be33e0beb47192871285a72a40b91d60bd602a7",
+      "edition_id": "7e79d5f39494eceb1df9bbc87c1c073bb9d428ba541223ec8a101a8454c0e397",
+      "language": "fr",
+      "notice_id": "travel-grant-2026-demo",
+      "outcome": "PRESERVED",
+      "review_id": "545a8679035fcbf1d88e299a12abd606bc3598ea7611b87d4783aabf47565172",
+      "source_digest": "d5bc8c33dc7f047e906344f03bd0848df1142f599201d9d3ff3973af59703579",
+      "source_version": "en-v1",
+      "status": "CLEARED",
+      "text": "Les résidents peuvent demander une aide au voyage. Les financements sont limités et le dépôt d’une demande ne garantit pas l’obtention d’une aide.",
+      "version_label": "fr-v1"
+    },
+    "spanish_while_held": {
+      "language": "es",
+      "notice_id": "travel-grant-2026-demo",
+      "status": "UNAVAILABLE"
+    },
+    "spanish_v1_denial": {
+      "kind": "rpc_simulation_denial",
+      "rpc_code": -32000,
+      "error": "[BUSINESS] ONLY_PRESERVED_EDITION_CAN_BE_RELEASED"
+    },
+    "spanish_v2_ruling": {
+      "advanced_by": "0x7c69eF8f9Bff38e80D006A32a738F7B7dd80e6b1",
+      "content_digest": "f167c8d58435e1b93efb14ce8b72c9adcec2647d3c1a4d267dd35beb468af1bc",
+      "criterion": "Does this edition preserve the distinction between eligibility to apply and entitlement to receive an award?",
+      "criterion_id": "apply-vs-award-v1",
+      "edition_id": "b54a1a1248bed19484de606abca4c150d879d7e0b782aa3fc6b3d302637f53c6",
+      "justification": "The translation keeps the distinction intact: 'pueden solicitar' expresses only permission/eligibility to apply, and 'no garantiza la concesión de la ayuda' explicitly negates any entitlement to receive the grant, faithfully rendering 'does not guarantee an award.' No promise of an award is introduced.",
+      "language": "es",
+      "notice_id": "travel-grant-2026-demo",
+      "outcome": "PRESERVED",
+      "raised_by": "0x7c69eF8f9Bff38e80D006A32a738F7B7dd80e6b1",
+      "reason": "Verify permission to apply and uncertainty of an award.",
+      "review_id": "fd0151019dec846751037384e2b8672f6aa9678ac6da9871b429a9f558190def",
+      "source_digest": "d5bc8c33dc7f047e906344f03bd0848df1142f599201d9d3ff3973af59703579",
+      "source_span": "submitting an application does not guarantee an award",
+      "source_version": "en-v1",
+      "state": "FINALIZED",
+      "translation_span": "presentar una solicitud no garantiza la concesión de la ayuda"
+    },
+    "spanish_current": {
+      "content_digest": "f167c8d58435e1b93efb14ce8b72c9adcec2647d3c1a4d267dd35beb468af1bc",
+      "edition_id": "b54a1a1248bed19484de606abca4c150d879d7e0b782aa3fc6b3d302637f53c6",
+      "language": "es",
+      "notice_id": "travel-grant-2026-demo",
+      "outcome": "PRESERVED",
+      "review_id": "fd0151019dec846751037384e2b8672f6aa9678ac6da9871b429a9f558190def",
+      "source_digest": "d5bc8c33dc7f047e906344f03bd0848df1142f599201d9d3ff3973af59703579",
+      "source_version": "en-v1",
+      "status": "CLEARED",
+      "text": "Los residentes pueden solicitar una ayuda de viaje. Los fondos son limitados y presentar una solicitud no garantiza la concesión de la ayuda.",
+      "version_label": "es-v2"
+    },
+    "french_after_spanish_release": {
+      "content_digest": "dd0772deef02d461434007f93be33e0beb47192871285a72a40b91d60bd602a7",
+      "edition_id": "7e79d5f39494eceb1df9bbc87c1c073bb9d428ba541223ec8a101a8454c0e397",
+      "language": "fr",
+      "notice_id": "travel-grant-2026-demo",
+      "outcome": "PRESERVED",
+      "review_id": "545a8679035fcbf1d88e299a12abd606bc3598ea7611b87d4783aabf47565172",
+      "source_digest": "d5bc8c33dc7f047e906344f03bd0848df1142f599201d9d3ff3973af59703579",
+      "source_version": "en-v1",
+      "status": "CLEARED",
+      "text": "Les résidents peuvent demander une aide au voyage. Les financements sont limités et le dépôt d’une demande ne garantit pas l’obtention d’une aide.",
+      "version_label": "fr-v1"
+    },
+    "spanish_v1_history": {
+      "author": "0x7c69eF8f9Bff38e80D006A32a738F7B7dd80e6b1",
+      "content_digest": "51258f6444fab4d4e49ab30969876bafd6615be7a2577aab3da14f5fb92af985",
+      "edition_id": "14e2f39f69e357c07a7b4312c0cc4954f3b56e575f389ceb6f149d9508289226",
+      "language": "es",
+      "latest_review_id": "f7b0826d3daf2730fd958d2802730dee3a90e7227fa28c469d279f60131679a2",
+      "notice_id": "travel-grant-2026-demo",
+      "source_digest": "d5bc8c33dc7f047e906344f03bd0848df1142f599201d9d3ff3973af59703579",
+      "source_version": "en-v1",
+      "state": "REVIEWED_CHANGED",
+      "text": "Los residentes recibirán una ayuda de viaje si presentan una solicitud.",
+      "version_label": "es-v1"
+    }
+  },
+  "completed": true
+}
