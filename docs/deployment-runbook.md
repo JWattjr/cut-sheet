@@ -39,10 +39,16 @@ Then verify all of the following before handing off:
 
 ## 5. Run the live proof
 
-Start from the deployed contract's frozen state, then review and publisher-release the French control as `PRESERVED`. Verify a fresh French reader call returns the exact French bytes and digest. Raise a Spanish v1 review, advance it to `CHANGED`, and attempt its release. Record whether the denial came from simulation or finalized on-chain execution. Submit Spanish v2 as a new version, obtain a `PRESERVED` ruling, release that exact ID and digest, and verify the reader returns the exact Spanish v2 text. Finally, inspect Spanish v1 and its immutable review record.
+1. Start from the deployed contract's frozen state. Raise and advance one review of Spanish v1. Record the first finalized result and supporting spans. The expected outcome is `CHANGED`.
+2. Submit the faithful Spanish paraphrase in `src/data.ts` under its own version label. Raise and advance one review. The expected outcome is `PRESERVED`. Keep this edition out of the release manifest.
+3. Review the French control independently and release it if it receives `PRESERVED`. Verify a fresh French reader call returns the exact French bytes and digest while Spanish v1 is held.
+4. Attempt to release Spanish v1. Record whether the denial came from simulation or from finalized on-chain execution. Record a transaction hash only if the transaction was broadcast.
+5. Submit Spanish v2, obtain a `PRESERVED` ruling, and release that exact edition ID and digest using the expected current Spanish manifest entry. Verify the reader returns the exact Spanish v2 text and matching digest. Read French again and inspect Spanish v1 and its immutable review record.
 
 Do not retry a real consensus transaction to obtain a preferred result. Preserve the first consensus outcome and report any disagreement or failure exactly.
 
 ## Current handoff state
 
 No testnet deployment or wallet-backed write was attempted. The official Clarke GenLayer RPC is unpublished, and no Bradbury Phase 3 GenLayer RPC was verified. Direct Mode verifies the contract invariants but uses mocked validator judgments. The failed release assertion is a simulated Direct Mode result, not an on-chain transaction. See [the proof manifest](../proof/proof-manifest.json).
+
+The December 1 read-only probe confirmed chain ID 4221 and the documented block-zero hash at the public chain RPC. That server rejected `gen_call` with JSON-RPC error `-32601`. The older Bradbury hostname did not resolve. Studio development preview on chain 61997 recognized `gen_call`, but automatic approval review blocked sending the contract source there for a constructor simulation. No source was sent and no simulation was run.

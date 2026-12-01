@@ -35,6 +35,25 @@
     { "step": "Spanish v1 remains inspectable", "status": "simulated_direct_mode", "transaction": null }
   ],
   "transactions": [],
+  "rpc_preflight": {
+    "checked_on": "2026-12-01",
+    "public_chain": {
+      "url": "https://rpc.testnet-chain.genlayer.com",
+      "chain_id": 4221,
+      "block_zero_hash": "0x17d89764d4f4f963158fc4c5e8f2cb670c2837740b35f37081c12860c3df97e4",
+      "gen_call": "method_unavailable_-32601"
+    },
+    "bradbury_candidate": {
+      "url": "https://rpc-bradbury.genlayer.com",
+      "status": "hostname_did_not_resolve"
+    },
+    "studio_development_preview": {
+      "url": "https://studio-dev.genlayer.com/api",
+      "chain_id": 61997,
+      "gen_call": "endpoint_recognizes_method",
+      "constructor_simulation": "not_run_approval_review_rejected_external_source_transfer"
+    }
+  },
   "hosting": {
     "status": "not_deployed",
     "public_url": null,
