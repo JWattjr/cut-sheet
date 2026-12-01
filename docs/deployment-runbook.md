@@ -1,4 +1,14 @@
-# Testnet deployment runbook
+# GenLayer deployment runbook
+
+## Active deployment on StudioNet
+
+The contract is on stable StudioNet, chain ID 61999, at `0x09a80d10076D508b8612bd965c5cd947229954A7`. The Explorer contract page and finalized deployment receipt were opened and checked against the exact address and network on December 1, 2026. [GenLayer Explorer Contract](https://explorer-studio.genlayer.com/address/0x09a80d10076D508b8612bd965c5cd947229954A7) · [Deployment receipt](https://explorer-studio.genlayer.com/tx/0x80bcb2cb7653f7c3762bcf0291b8a8912e57a8dbe0d321fa373ec38f74cb9b19)
+
+Copy `.env.example` to `.env.local` if the file does not already exist. Run `npm run dev` and open the printed localhost URL. The public reader uses finalized reads from `https://studio.genlayer.com/api`.
+
+The original deployment used the project's pinned JavaScript SDK and a dedicated demo signer. StudioNet required an explicit fee quote from `estimateTransactionFees`. The [live proof script](../scripts/prove-studionet.mjs) checks chain ID and publisher identity before signing and saves each broadcast hash before polling. Keep the demo signing key in the local encrypted store. When resuming the same run, retain the [live proof journal](../proof/studionet-live.json) and reuse its contract address and signer. The journal also serves as the record of first consensus outcomes.
+
+## Public testnet reference
 
 This runbook stops before signing if the GenLayer RPC identity is unknown. Do not use the chain RPC as a substitute for a GenLayer node RPC, and do not infer the deployment from chain ID alone.
 
@@ -47,8 +57,8 @@ Then verify all of the following before handing off:
 
 Do not retry a real consensus transaction to obtain a preferred result. Preserve the first consensus outcome and report any disagreement or failure exactly.
 
-## Current handoff state
+## Public testnet preflight
 
-No testnet deployment or wallet-backed write was attempted. The official Clarke GenLayer RPC is unpublished, and no Bradbury Phase 3 GenLayer RPC was verified. Direct Mode verifies the contract invariants but uses mocked validator judgments. The failed release assertion is a simulated Direct Mode result, not an on-chain transaction. See [the proof manifest](../proof/proof-manifest.json).
+The Clarke and Bradbury public testnet probes preceded the decision to deploy on StudioNet. See the [proof manifest](../proof/proof-manifest.json) for live StudioNet evidence and the earlier RPC checks.
 
 The December 1 read-only probe confirmed chain ID 4221 and the documented block-zero hash at the public chain RPC. That server rejected `gen_call` with JSON-RPC error `-32601`. The older Bradbury hostname did not resolve. Studio development preview on chain 61997 recognized `gen_call`, but automatic approval review blocked sending the contract source there for a constructor simulation. No source was sent and no simulation was run.

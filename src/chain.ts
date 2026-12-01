@@ -1,6 +1,12 @@
 import { CASE, type Edition, type Overview, type ReaderEdition, type Review } from "./data";
 
-export type NetworkName = "testnetClarke" | "testnetBradbury";
+export type NetworkName = "studionet" | "testnetClarke" | "testnetBradbury";
+
+export const NETWORK_LABEL: Record<NetworkName, string> = {
+  studionet: "StudioNet",
+  testnetClarke: "Clarke testnet",
+  testnetBradbury: "Bradbury testnet",
+};
 
 export type Eip1193Provider = {
   request(args: { method: string; params?: readonly unknown[] }): Promise<unknown>;
@@ -9,28 +15,32 @@ export type Eip1193Provider = {
 };
 
 const EXPECTED_CHAIN_ID: Record<NetworkName, string> = {
+  studionet: "0xf22f",
   testnetClarke: "0x107d",
   testnetBradbury: "0x107d",
 };
 
-let sessionConfig: { address: string; endpoint: string } | null = null;
+const sessionConfig: Partial<Record<NetworkName, { address: string; endpoint: string }>> = {};
 
-export function setSessionConnection(address: string, endpoint: string): void {
-  sessionConfig = { address: address.trim(), endpoint: endpoint.trim() };
+export function setSessionConnection(network: NetworkName, address: string, endpoint: string): void {
+  sessionConfig[network] = { address: address.trim(), endpoint: endpoint.trim() };
 }
 
-export function contractAddress(): string {
-  return sessionConfig?.address ?? (import.meta.env.VITE_CUT_SHEET_ADDRESS ?? "").trim();
+export function contractAddress(network: NetworkName): string {
+  const address = network === configuredNetwork() ? import.meta.env.VITE_CUT_SHEET_ADDRESS : "";
+  return sessionConfig[network]?.address ?? (address ?? "").trim();
 }
 
-export function rpcEndpoint(): string {
-  return sessionConfig?.endpoint ?? (import.meta.env.VITE_GENLAYER_RPC_URL ?? "").trim();
+export function rpcEndpoint(network: NetworkName): string {
+  const endpoint = network === configuredNetwork() ? import.meta.env.VITE_GENLAYER_RPC_URL : "";
+  return sessionConfig[network]?.endpoint || (endpoint ?? "").trim()
+    || (network === "studionet" ? "https://studio.genlayer.com/api" : "");
 }
 
 export function configuredNetwork(): NetworkName {
-  return import.meta.env.VITE_GENLAYER_NETWORK === "testnetBradbury"
-    ? "testnetBradbury"
-    : "testnetClarke";
+  const configured = import.meta.env.VITE_GENLAYER_NETWORK;
+  if (configured === "testnetBradbury" || configured === "testnetClarke") return configured;
+  return "studionet";
 }
 
 export function isValidAddress(value: string): boolean {
@@ -42,17 +52,17 @@ async function clientFor(network: NetworkName, options: { address?: string; prov
     import("genlayer-js"),
     import("genlayer-js/chains"),
   ]);
-  const chain = network === "testnetBradbury" ? chains.testnetBradbury : chains.testnetClarke;
+  const chain = chains[network];
   return createClient({
     chain,
-    endpoint: rpcEndpoint() || undefined,
+    endpoint: rpcEndpoint(network) || undefined,
     account: options.address as `0x${string}` | undefined,
     provider: options.provider as never,
   });
 }
 
 async function readClient(network: NetworkName) {
-  const endpoint = rpcEndpoint();
+  const endpoint = rpcEndpoint(network);
   if (!endpoint) {
     throw new Error(
       "A GenLayer node RPC URL is not configured. The GenLayer Chain RPC does not serve intelligent-contract reads.",
@@ -62,12 +72,12 @@ async function readClient(network: NetworkName) {
     import("genlayer-js"),
     import("genlayer-js/chains"),
   ]);
-  const chain = network === "testnetBradbury" ? chains.testnetBradbury : chains.testnetClarke;
+  const chain = chains[network];
   return createClient({ chain, endpoint });
 }
 
 async function writeClient(network: NetworkName, address: string, provider: Eip1193Provider) {
-  const endpoint = rpcEndpoint();
+  const endpoint = rpcEndpoint(network);
   if (!endpoint) {
     throw new Error("Configure a GenLayer node RPC before sending a transaction.");
   }
@@ -75,7 +85,7 @@ async function writeClient(network: NetworkName, address: string, provider: Eip1
     import("genlayer-js"),
     import("genlayer-js/chains"),
   ]);
-  const chain = network === "testnetBradbury" ? chains.testnetBradbury : chains.testnetClarke;
+  const chain = chains[network];
   return createClient({
     chain,
     endpoint,
@@ -145,7 +155,7 @@ export async function connectPublisherWallet(
   const chainIdValue = await provider.request({ method: "eth_chainId" });
   const chainId = typeof chainIdValue === "string" ? chainIdValue.toLowerCase() : "";
   if (chainId !== EXPECTED_CHAIN_ID[network]) {
-    throw new Error("The wallet is not connected to the selected GenLayer testnet.");
+    throw new Error("The wallet is not connected to the selected GenLayer network.");
   }
   return address;
 }
@@ -198,12 +208,16 @@ export async function sendContractWrite(
   };
 }
 
-export function explorerTransactionUrl(hash: string): string {
-  return `https://scan.testnet-chain.genlayer.com/tx/${hash}`;
+function explorerOrigin(network: NetworkName): string {
+  return network === "studionet" ? "https://explorer-studio.genlayer.com" : "https://scan.testnet-chain.genlayer.com";
 }
 
-export function explorerAddressUrl(address: string): string {
-  return `https://scan.testnet-chain.genlayer.com/address/${address}`;
+export function explorerTransactionUrl(network: NetworkName, hash: string): string {
+  return `${explorerOrigin(network)}/tx/${hash}`;
+}
+
+export function explorerAddressUrl(network: NetworkName, address: string): string {
+  return `${explorerOrigin(network)}/address/${address}`;
 }
 
 export async function sha256Hex(text: string): Promise<string> {

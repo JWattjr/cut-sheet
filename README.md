@@ -2,7 +2,7 @@
 
 Cut Sheet is a publication proofing desk for exact language editions of a public notice. A fixed GenLayer contract records each immutable passage, reviews its meaning against a frozen source version, and releases only the edition that received a `PRESERVED` ruling. The reader returns contract state and checks the returned text digest before displaying it as cleared.
 
-The featured travel-grant notice, disputed Spanish, corrected Spanish, French control, and Spanish paraphrase are **authored demo material**. The browser preview currently has no deployed contract and never presents these local passages as a live ruling or reader result.
+The fictional travel grant uses authored demo passages. Cut Sheet is deployed on stable StudioNet, chain ID 61999. The proof desk and reader can query that deployment directly. [GenLayer Explorer Contract](https://explorer-studio.genlayer.com/address/0x09a80d10076D508b8612bd965c5cd947229954A7) · [Finalized deployment transaction](https://explorer-studio.genlayer.com/tx/0x80bcb2cb7653f7c3762bcf0291b8a8912e57a8dbe0d321fa373ec38f74cb9b19)
 
 ## Run locally
 
@@ -10,13 +10,14 @@ Requirements: Node.js 22 or later and Python 3.12 or later.
 
 ```powershell
 npm ci
+if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\Activate.ps1
 npm run dev
 ```
 
-Vite prints the local URL. Open it in a browser. No wallet is needed to read the proof sheet. The contract address and GenLayer RPC fields stay blank until a real deployment is configured.
+Open the local URL printed by Vite. The StudioNet proof sheet and public reader work without a wallet. Wallet actions use the selected GenLayer network.
 
 ## Checks
 
@@ -34,15 +35,15 @@ Direct Mode tests use `mock_llm` to exercise state, role, release, and history r
 
 Copy `.env.example` to `.env.local` for the local Vite process, or enter the values in the reader panel. Set:
 
-- `VITE_GENLAYER_NETWORK`: `testnetClarke` or `testnetBradbury`.
+- `VITE_GENLAYER_NETWORK`: `studionet` for this deployment. The app also supports `testnetClarke` and `testnetBradbury` for separately configured deployments.
 - `VITE_GENLAYER_RPC_URL`: a GenLayer node RPC endpoint for that exact deployment. An Arbitrum/GenLayer Chain RPC alone cannot serve intelligent-contract reads.
 - `VITE_CUT_SHEET_ADDRESS`: the deployed intelligent contract address.
 
 The app uses a browser wallet only for state-changing actions. Never place a private key, seed phrase, or API secret in a `VITE_` variable or this repository. The endpoint and address entered in the reader panel are held in that tab only.
 
-As checked on 2026-12-01, GenLayer's network page lists Clarke's GenLayer RPC as **not published yet**. It lists `https://rpc.testnet-chain.genlayer.com` as the underlying chain RPC and says intelligent-contract reads require a GenLayer node RPC. Bradbury requires a Phase 3 node endpoint and identity checks; no endpoint was verified for this handoff. Read the [official network guide](https://docs.genlayer.com/developers/networks) and [deployment guide](https://docs.genlayer.com/developers/intelligent-contracts/deploying) before setting values or signing. The front end is pinned to `genlayer-js` 2.2.0.
+StudioNet is a hosted development environment. Its deployed state can reset. The frontend pins `genlayer-js` 2.2.0. [GenLayer network guide](https://docs.genlayer.com/developers/networks)
 
-See [the deployment runbook](docs/deployment-runbook.md) for the checks required before any testnet write.
+See the [deployment runbook](docs/deployment-runbook.md) for network checks, the review sequence, and the evidence to record.
 
 ## Contract and workflow
 
@@ -57,4 +58,4 @@ The outcomes are `PRESERVED`, `CHANGED`, and `INSUFFICIENT`; there is no numeric
 - [Deployment runbook](docs/deployment-runbook.md) — exact testnet identity and release steps.
 - [Builder → Projects draft](docs/portal-draft.md) — paste-ready project copy and evidence slots; draft only.
 
-No contract has been deployed for this handoff. There is no contract address, Explorer contract link, transaction hash, live reader result, or public demo URL. The Portal draft has not been submitted, and repository visibility has not been changed.
+The frontend runs locally against the public StudioNet contract. The Portal handoff is a draft. Public frontend hosting remains pending.

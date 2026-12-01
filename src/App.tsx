@@ -16,6 +16,8 @@ import {
   X,
 } from "lucide-react";
 import {
+  configuredNetwork,
+  NETWORK_LABEL,
   connectPublisherWallet,
   contractAddress,
   explorerAddressUrl,
@@ -108,7 +110,7 @@ function Header({
   busy: boolean;
   live: boolean;
 }) {
-  const networkLabel = network === "testnetClarke" ? "Clarke testnet" : "Bradbury testnet";
+  const networkLabel = NETWORK_LABEL[network];
   return (
     <header className="topbar">
       <a className="wordmark" href="#top" aria-label="Cut Sheet home">
@@ -195,11 +197,11 @@ function ReaderPanel({
   onConfigure: (address: string, endpoint: string) => void;
 }) {
   const [draftAddress, setDraftAddress] = useState(address);
-  const [draftEndpoint, setDraftEndpoint] = useState(rpcEndpoint());
+  const [draftEndpoint, setDraftEndpoint] = useState(rpcEndpoint(network));
   const [settingsError, setSettingsError] = useState("");
   useEffect(() => {
     setDraftAddress(address);
-    setDraftEndpoint(rpcEndpoint());
+    setDraftEndpoint(rpcEndpoint(network));
   }, [address]);
 
   const saveSessionConfig = (event: FormEvent<HTMLFormElement>) => {
@@ -275,7 +277,7 @@ function ReaderPanel({
       )}
       <div className="reader-source">
         <span>{address && isValidAddress(address) ? "Live contract" : "Contract address not configured"}</span>
-        <span>{network === "testnetClarke" ? "Clarke" : "Bradbury"}</span>
+        <span>{NETWORK_LABEL[network]}</span>
       </div>
     </section>
   );
@@ -352,6 +354,7 @@ function OperationPanel({
   isPublisher,
   transaction,
   address,
+  network,
 }: {
   editions: Edition[];
   reviews: Review[];
@@ -372,6 +375,7 @@ function OperationPanel({
   isPublisher: boolean;
   transaction: TransactionState | null;
   address: string;
+  network: NetworkName;
 }) {
   const selectedEdition = editions.find((edition) => edition.edition_id === selectedEditionId) ?? null;
   const latestReview = selectedEdition
@@ -407,9 +411,9 @@ function OperationPanel({
       <div className="form-label-row"><label htmlFor="review-edition">Review workflow</label><span>Any contributor may raise or advance</span></div>
       <div className="select-wrap">
         <select id="review-edition" value={selectedEditionId} onChange={(event) => setSelectedEditionId(event.target.value)} disabled={editions.length === 0}>
-          {editions.length ? editions.filter((edition) => edition.language === "es").map((edition) => (
+          {editions.length ? editions.map((edition) => (
             <option key={edition.edition_id} value={edition.edition_id}>{edition.version_label} · {stateLabel(edition.state)}</option>
-          )) : <option value="">Spanish edition appears after a live read</option>}
+          )) : <option value="">Editions appear after a live read</option>}
         </select>
         <ChevronDown size={15} aria-hidden="true" />
       </div>
@@ -435,7 +439,7 @@ function OperationPanel({
             <span>{transaction.state === "estimating" ? "Estimating fees" : transaction.state === "wallet" ? "Wallet confirmation" : transaction.state === "pending" ? "Pending consensus" : transaction.state === "failed" ? "Not broadcast" : transaction.result?.successful ? "Finalized · accepted" : "Finalized · failed"}</span>
           </div>
           <p>{transaction.message}</p>
-          {transaction.hash && <a href={explorerTransactionUrl(transaction.hash)} target="_blank" rel="noreferrer">Transaction {displayHash(transaction.hash)}</a>}
+          {transaction.hash && <a href={explorerTransactionUrl(network, transaction.hash)} target="_blank" rel="noreferrer">Transaction {displayHash(transaction.hash)}</a>}
         </div>
       )}
       {selectedEdition && latestReview && (
@@ -449,9 +453,7 @@ function OperationPanel({
 }
 
 function App() {
-  const [network, setNetwork] = useState<NetworkName>(() => {
-    return import.meta.env.VITE_GENLAYER_NETWORK === "testnetBradbury" ? "testnetBradbury" : "testnetClarke";
-  });
+  const [network, setNetwork] = useState<NetworkName>(configuredNetwork);
   const [wallet, setWallet] = useState("");
   const [overview, setOverview] = useState<Overview | null>(null);
   const [editions, setEditions] = useState<Edition[]>([]);
@@ -472,13 +474,20 @@ function App() {
   const [, setConnectionRevision] = useState(0);
   const readerRequestIds = useRef<Record<Language, number>>({ es: 0, fr: 0 });
 
-  const address = contractAddress();
-  const configured = isValidAddress(address) && Boolean(rpcEndpoint());
+  const address = contractAddress(network);
+  const endpoint = rpcEndpoint(network);
+  const configured = isValidAddress(address) && Boolean(endpoint);
   const language = readerStates[readerLanguage];
   const spanishEditions = useMemo(() => editions.filter((edition) => edition.language === "es"), [editions]);
   const spanishV1 = spanishEditions.find((edition) => edition.version_label === CASE.disputed.version) ?? null;
   const frenchV1 = editions.find((edition) => edition.language === "fr" && edition.version_label === CASE.french.version) ?? null;
   const correctedOnChain = spanishEditions.find((edition) => edition.version_label === CASE.corrected.version) ?? null;
+  const paraphraseOnChain = spanishEditions.find((edition) =>
+    edition.version_label === CASE.paraphrase.version && edition.text === CASE.paraphrase.text,
+  );
+  const paraphraseRuling = reviews.find((review) =>
+    review.review_id === paraphraseOnChain?.latest_review_id && review.state === "FINALIZED",
+  );
   const inspectedReview = spanishV1
     ? [...reviews].filter((review) => review.edition_id === spanishV1.edition_id).at(-1) ?? null
     : null;
@@ -527,7 +536,7 @@ function App() {
       setReaderUnavailable("A live contract address and GenLayer node RPC are required.", "setup");
       return;
     }
-    if (!rpcEndpoint()) {
+    if (!endpoint) {
       setOverview(null);
       setEditions([]);
       setReviews([]);
@@ -564,7 +573,7 @@ function App() {
     } finally {
       setDeskLoading(false);
     }
-  }, [address, network, refreshReaderPair, setReaderUnavailable]);
+  }, [address, endpoint, network, refreshReaderPair, setReaderUnavailable]);
 
   useEffect(() => { void refreshDesk(); }, [refreshDesk]);
 
@@ -797,6 +806,7 @@ function App() {
             isPublisher={isPublisher}
             transaction={transaction}
             address={address}
+            network={network}
           />
           <div className="reader-column">
             <ReaderPanel
@@ -808,7 +818,7 @@ function App() {
               network={network}
               address={address}
               onConfigure={(nextAddress, endpoint) => {
-                setSessionConnection(nextAddress, endpoint);
+                setSessionConnection(network, nextAddress, endpoint);
                 setConnectionRevision((revision) => revision + 1);
                 setDeskMessage("");
               }}
@@ -816,10 +826,14 @@ function App() {
             <section className="paraphrase-panel" aria-labelledby="paraphrase-heading">
               <div className="small-panel-heading">
                 <div><span className="eyebrow">Meaning check</span><h2 id="paraphrase-heading">Different words. Same permission.</h2></div>
-                <Stamp state="quiet">Authored example</Stamp>
+                <Stamp state={paraphraseRuling?.outcome === "PRESERVED" ? "green" : "quiet"}>
+                  {paraphraseRuling ? `Finalized · ${paraphraseRuling.outcome}` : "Authored example"}
+                </Stamp>
               </div>
               <p className="paraphrase-copy">{CASE.paraphrase.text}</p>
-              <p className="panel-note">A faithful paraphrase should be <strong>PRESERVED</strong> by the fixed criterion. This example is not a live ruling.</p>
+              <p className="panel-note">
+                {paraphraseRuling?.justification ?? "A faithful paraphrase should preserve the permission to apply and the uncertainty of an award."}
+              </p>
             </section>
           </div>
         </div>
@@ -851,11 +865,12 @@ function App() {
 
       <footer className="footer">
         <div><span className="footer-mark" aria-hidden="true">CS</span><span>Cut Sheet · publication control</span></div>
-        <p>{liveStatus ? <a href={explorerAddressUrl(address)} target="_blank" rel="noreferrer">Open contract on GenLayer Chain Explorer</a> : "Authored demo material · no contract evidence is implied"}</p>
+        <p>{liveStatus ? <a href={explorerAddressUrl(network, address)} target="_blank" rel="noreferrer">Open contract on GenLayer Explorer</a> : "Authored demo material · no contract evidence is implied"}</p>
         <div className="footer-network">
           <label htmlFor="network-select">Network</label>
           <div className="select-wrap footer-select">
             <select id="network-select" value={network} onChange={(event) => setNetwork(event.target.value as NetworkName)}>
+              <option value="studionet">StudioNet</option>
               <option value="testnetClarke">Clarke testnet</option>
               <option value="testnetBradbury">Bradbury testnet</option>
             </select>
