@@ -1,13 +1,18 @@
 # Reviewer walkthrough
 
-## Three-minute product review
+## Three-minute evidence review
 
-1. Copy `.env.example` to `.env.local` and open the local Cut Sheet app. Read “Residents may apply” and “does not guarantee an award” in the authored travel grant notice.
-2. Compare Spanish v1. The highlighted phrase, “recibirán una ayuda de viaje si presentan una solicitud,” promises receipt after applying. Its meaning differs from the source.
-3. Read Spanish v2. It allows an application, says funding is limited, and keeps the no-guarantee clause. Open **Inspect this correction** to inspect the immutable record in the desk.
-4. Select **Open French reader** to check the separate French manifest. A fresh cleared result includes the returned text, its SHA-256 digest, and the review reference.
-5. Read **Different words. Same permission.** The paraphrase uses different vocabulary. Its panel shows a finalized ruling when StudioNet returns a matching edition and review.
-6. Switch between Spanish and French and confirm the text and digest in the reader agree with the manifest. Check the [live proof journal](../proof/studionet-live.json) for the reads taken before and after Spanish release.
+1. The English notice says residents may apply for limited funding and that an application does not guarantee an award. Spanish v1 says residents will receive funding if they apply. GenLayer recorded `CHANGED` for that edition and `PRESERVED` for a faithful paraphrase using different words. [Spanish v1 ruling](https://explorer-studio.genlayer.com/tx/0x73c29aa1d24198687da0d2d9229b50d38eff01751ec5b138ce1c7b9f487230c6) · [Paraphrase ruling](https://explorer-studio.genlayer.com/tx/0x247c909609a0dd4c294f7123b0b4a349199f036d94b3123fac073d57d433b90e)
+2. While Spanish v1 was held, the reader returned the French edition. A StudioNet simulation denied release of Spanish v1. The journal records the denial and the before-release reader results, including the absence of a broadcast transaction. [French release](https://explorer-studio.genlayer.com/tx/0xe450a2c773b1561f8116a5487ea6b0599479ddbe6c4797f8cf9be4c53ceca72c) · [Live proof journal](../proof/studionet-live.json)
+3. Spanish v2 restores permission to apply and the no-guarantee clause. It received `PRESERVED` and the publisher released it. The current Spanish and French editions both return `CLEARED` with digests matching their exact text. Spanish v1 remains in the edition history. [Spanish v2 ruling](https://explorer-studio.genlayer.com/tx/0x020005ab44ebd96c42690ddf53f1d2ce772c85a4c72ee4c76a6370bdce1826ad) · [Spanish v2 release](https://explorer-studio.genlayer.com/tx/0xeba4de61df671e69df2c2852c05c7c356227eec16026586489d811c3c24a9a17)
+
+## Walk through the app
+
+Follow the [README](../README.md) to open the local app while Vercel publishing awaits identity verification. The proof desk and reader open without a wallet.
+
+1. Compare the source, Spanish v1 and Spanish v2 in the featured notice. Choose **Inspect this correction** to open the immutable v2 record in the desk.
+2. Open the Spanish reader and check `es-v2`, then choose **Open French reader** and check `fr-v1`. Each fresh cleared read shows the text, SHA-256 digest, and review reference.
+3. Open Spanish v1 from the edition history and compare the original ruling with the current reader result.
 
 The preview has been inspected at 1440×900 and 390×844. Desktop places the source, disputed Spanish, exact correction, and French control in the first view. Mobile stacks the passages in reading order.
 
